@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pra você, Aurea ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 700px;
+}
+
+p {
+    opacity: 0;
+    animation: fade 2s forwards;
+}
+
+p:nth-of-type(1) { animation-delay: 2s; }
+p:nth-of-type(2) { animation-delay: 5s; }
+p:nth-of-type(3) { animation-delay: 8s; }
+p:nth-of-type(4) { animation-delay: 11s; }
+p:nth-of-type(5) { animation-delay: 14s; }
+p:nth-of-type(6) { animation-delay: 17s; }
+
+@keyframes fade {
+    to { opacity: 1; }
+}
+
+button {
+    padding: 15px;
+    font-size: 18px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.heart {
+    position: absolute;
+    animation: subir 6s linear;
+}
+
+@keyframes subir {
+    from { transform: translateY(0); }
+    to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button onclick="start()">Aperta aqui, Aurea ❤️</button>
+
+    <div id="texto" style="display:none;">
+        <h1>Pra você, Aurea Rafaelly...</h1>
+
+        <p>Eu amo você. Amo seu sorriso, seus olhinhos pretos e seu cabelo cacheado.</p>
+        <p>Eu sinto muito por ter te machucado… foi por medo.</p>
+        <p>Meu medo me deixou cego e eu acabei te ferindo sem perceber.</p>
+        <p>Mas em nenhum momento eu deixei de te amar.</p>
+        <p>Você vale mais que qualquer medo meu…</p>
+        <p>Eu quero lutar por você. Me desculpa. Eu amo você ❤️</p>
+    </div>
+</div>
+
+<!-- Música -->
+<iframe id="musica"
+src="https://www.youtube.com/embed/4ukPJTILszE?autoplay=1&loop=1&playlist=4ukPJTILszE"
+style="display:none"
+allow="autoplay">
+</iframe>
+
+<script>
+function start() {
+    document.querySelector("button").style.display = "none";
+    document.getElementById("texto").style.display = "block";
+    document.getElementById("musica").style.display = "block";
+
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+
+        document.body.appendChild(h);
+
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
